@@ -1,0 +1,29 @@
+BODY{
+	font-family: Arial;
+}
+h1 {
+	font-weight: bold;
+	font-size: 2em;
+	text-align: left;
+}
+#name, #email {color:black;
+	text-align:left;
+	background-color:white;
+	border:3px solid;
+	border-color:white;
+	border-bottom-color:black;
+}
+table, td {
+	border: 2px solid;
+	border-color: white;
+	border-top-color: white;
+}
+tr:nth-child(even) {
+	background-color: rgb(188, 225, 110);
+}
+tr:nth-child(odd) {
+	background-color: rgb(255, 255, 255);
+}
+table {
+	border-spacing: 0px;
+}

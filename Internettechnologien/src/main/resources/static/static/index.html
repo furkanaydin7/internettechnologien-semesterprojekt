@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+
+<title>Customer Management Ultimate Pro Edition</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+	<h1>Kundenliste &#128527;</h1>
+	<button id="refreshButton">Liste aktualisieren</button> </br></br>
+	Filter: <input type="text" id="KundenSuche">
+	<button id="filterButton" onclick="javascript:applyFilter()">Filter anwenden</button>
+	
+	<table>
+		<tr>
+			<td>
+				<table id="tblKundenliste" border="1">
+					<thead>
+						<tr>
+							<td id="name">Name</td>
+							<td id="email">E-Mail</td>
+						</tr>
+					</thead>
+					<tbody>
+									
+					</tbody>
+				</table>
+			</td>
+			
+			<td valign="top">
+				<h3>Kundendetails</h3>
+				<table id="tblKundendetails">
+					<tr>
+						<td>Vorname:</td>
+						<td id="lblKndDetailVorname"></td>
+					</tr>
+					<tr>
+						<td>Nachname:</td>
+						<td id="lblKndDetailNachname"></td>
+					</tr>
+					<tr>
+						<td>E-Mail:</td>
+						<td id="lblKndDetailEmail"></td>
+					</tr>
+					<tr>
+						<td>ID:</td>
+						<td id="lblKndDetailId"></td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	
+	
+	<script src="https://code.jquery.com/jquery-3.5.1.js"
+		integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc="
+		crossorigin="anonymous"></script>
+	<script src="js/main.js"></script>
+</body>
+</html>
