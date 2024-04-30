@@ -1,4 +1,4 @@
-package studierende;
+package studierende.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -9,31 +9,34 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import studierende.persistence.Student;
+import studierende.persistence.StudierendenRepository;
+
 @RestController
 public class StudierendenCrudService {
 	
 	@Autowired
 	private StudierendenRepository studierendenRepository;
 	
-	@GetMapping(path = "/api/student/{id}", produces = "application/json")
+	@GetMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public Student getStudent(@PathVariable int matrikelnr) {
-		return studierendenRepository.getStudentByMatrikelnr(matrikelnr);
+		return studierendenRepository.getOne(matrikelnr);
 	}
 	
-	@DeleteMapping(path = "/api/student/{id}", produces = "application/json")
+	@DeleteMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean deleteStudent(@PathVariable int matrikelnr) {
-		Student s = studierendenRepository.getStudentByMatrikelnr(matrikelnr);
+		Student s = studierendenRepository.getOne(matrikelnr);
 		if (s == null) {
 			return false;
 		}
 		s.setDeleted(true);
-		studierendenRepository.saveStudent(s);
+		studierendenRepository.save(s);
 		return true;
 	}
 	
-	@PutMapping(path = "/api/student/{id}", produces = "application/json")
+	@PutMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean updateStudent(@PathVariable int matrikelnr, @RequestBody Student student) {
-		Student s = studierendenRepository.getStudentByMatrikelnr(matrikelnr);
+		Student s = studierendenRepository.getOne(matrikelnr);
 		if (s == null) {
 			return false;
 		}
@@ -42,7 +45,7 @@ public class StudierendenCrudService {
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		
-		studierendenRepository.saveStudent(s);
+		studierendenRepository.save(s);
 		return true;
 	}
 	
@@ -50,14 +53,13 @@ public class StudierendenCrudService {
 	public Student createStudent(@RequestBody Student student) {
 		Student s = new Student();
 		
-		s.setMatrikelnr(123456);
 		s.setName(student.getName());
 		s.setEmail(student.getEmail());
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		s.setDeleted(false);
 		
-		studierendenRepository.saveStudent(s);
+		studierendenRepository.save(s);
 		return s;
 	}
 

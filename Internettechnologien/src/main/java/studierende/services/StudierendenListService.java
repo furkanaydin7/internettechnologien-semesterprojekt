@@ -1,4 +1,4 @@
-package studierende;
+package studierende.services;
 
 import java.util.List;
 
@@ -6,6 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import studierende.persistence.Student;
+import studierende.persistence.StudierendenRepository;
 
 @RestController
 public class StudierendenListService {
@@ -19,7 +22,7 @@ public class StudierendenListService {
 			@RequestParam(required = false) String name,
 			@RequestParam(required = false) String studienrichtung
 			) {
-		return studierendenRepository.getStudierende();
+		return studierendenRepository.findAll();
 	}
 
 }

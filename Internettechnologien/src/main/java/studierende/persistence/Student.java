@@ -1,19 +1,26 @@
-package studierende;
+package studierende.persistence;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
 public class Student {
 	
-	public int matrikelnr;
+	@Id
+	@GeneratedValue
+	public Integer matrikelnr;
 	public String name;
 	public String email;
 	public String studienrichtung;
 	public String standort;
 	public boolean deleted;
 	
-	public int getMatrikelnr() {
+	public Integer getMatrikelnr() {
 		return matrikelnr;
 	}
-	public void setMatrikelnr(int matrikelnummer) {
-		this.matrikelnr = matrikelnummer;
+	public void setMatrikelnr(Integer matrikelnr) {
+		this.matrikelnr = matrikelnr;
 	}
 	public String getName() {
 		return name;
