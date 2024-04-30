@@ -1,9 +1,11 @@
-package com.example.demo;
+package studierende;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import einheit1.Customer;
+import einheit1.CustomerRepository;
 import jakarta.annotation.PostConstruct;
 
 @SpringBootApplication
