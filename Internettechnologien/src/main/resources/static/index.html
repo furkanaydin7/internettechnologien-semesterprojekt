@@ -8,7 +8,7 @@
 </head>
 
 <body>
-	<h1>Kundenliste &#128527;</h1>
+	<h1>Studierendenliste &#129299;</h1>
 	<button id="refreshButton">Liste aktualisieren</button> </br></br>
 	Filter: <input type="text" id="KundenSuche">
 	<button id="filterButton" onclick="javascript:applyFilter()">Filter anwenden</button>
@@ -21,6 +21,7 @@
 						<tr>
 							<td id="name">Name</td>
 							<td id="email">E-Mail</td>
+							<td id="studienbez">Studiengang</td>
 						</tr>
 					</thead>
 					<tbody>
@@ -39,6 +40,10 @@
 					<tr>
 						<td>Nachname:</td>
 						<td id="lblKndDetailNachname"></td>
+					</tr>
+					<tr>
+						<td>Studiengang:</td>
+						<td id="lblKndDetailStudiengang"></td>
 					</tr>
 					<tr>
 						<td>E-Mail:</td>

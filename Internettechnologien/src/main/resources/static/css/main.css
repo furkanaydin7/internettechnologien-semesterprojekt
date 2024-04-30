@@ -3,10 +3,10 @@ BODY{
 }
 h1 {
 	font-weight: bold;
-	font-size: 2em;
+	font-size: 3em;
 	text-align: left;
 }
-#name, #email {color:black;
+#name, #email, #studiengang {color:rgb(0, 0, 0);
 	text-align:left;
 	background-color:white;
 	border:3px solid;

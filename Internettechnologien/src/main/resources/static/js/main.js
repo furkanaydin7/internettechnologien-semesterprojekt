@@ -24,12 +24,13 @@ function addCustomerToList(customer) {
 	var link = "javascript:showCustomerDetails("+customer["id"]+")";
 	
 	$("#tblKundenliste tbody").append("<tr><td><a href='" + link + "'>" + customer['firstname'] + " " + customer['lastname'] + "</a></td>"
-	+ "<td>" + customer['email'] + "</td></tr>" + "<br>");
+	 +"<td>" + customer['email'] + "<td>" + customer['studiengang'] + "</td>" + "</td></tr>" + "<br>");
 }
 
 function handleCustomerDetailReply(customer) {
 	$("#lblKndDetailVorname").text(customer['firstname']);
 	$("#lblKndDetailNachname").text(customer['lastname']);
+	$("#lblKndDetailStudiengang").text(customer['studiengang']);
 	$("#lblKndDetailEmail").text(customer['email']);
 	$("#lblKndDetailId").text(customer['id']);
 }
