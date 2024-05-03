@@ -5,6 +5,10 @@ $( document ).ready(function() {
         applyFilter();
     });
     
+    $("#filterButton").click(function() {
+        removeEventListener();
+    });
+    
 });
 
 function handleCustomerlistReply(kunden) {

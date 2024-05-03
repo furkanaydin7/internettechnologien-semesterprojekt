@@ -6,7 +6,7 @@ h1 {
 	font-size: 3em;
 	text-align: left;
 }
-#name, #email, #studiengang {color:rgb(0, 0, 0);
+#name, #matrikelnr, #email, #studienbez {color:rgb(0, 0, 0);
 	text-align:left;
 	background-color:white;
 	border:3px solid;
@@ -19,7 +19,7 @@ table, td {
 	border-top-color: white;
 }
 tr:nth-child(even) {
-	background-color: rgb(188, 225, 110);
+	background-color: rgb(202, 202, 202);
 }
 tr:nth-child(odd) {
 	background-color: rgb(255, 255, 255);
