@@ -10,7 +10,7 @@
 <body>
 	<h1>Studierendenliste &#129299;</h1>
 	
-	Filter: <input type="text" id="KundenSuche">
+	Filter: <input type="text" id="StudentenSuche">
 	<button id="filterButton" onclick="javascript:applyFilter()">Filter anwenden</button>
 	<button id="deleteButton" onclick="javascript:remove()">Filter löschen</button>
 	<button id="refreshButton">Liste aktualisieren</button> 
@@ -18,13 +18,13 @@
 	<table>
 		<tr>
 			<td>
-				<table id="tblKundenliste" border="1">
+				<table id="tblStudentenliste" border="1">
 					<thead>
 						<tr>
 							<td id="name">Name</td>
 							<td id="matrikelnr">Matrikel-Nr</td>
 							<td id="email">E-Mail</td>
-							<td id="studienbez">Studiengang</td>
+							<td id="studienbez">Studienrichtung</td>
 						</tr>
 					</thead>
 					<tbody>
@@ -35,26 +35,26 @@
 			
 			<td valign="top">
 				<h3>Studierenden Informationen</h3>
-				<table id="tblKundendetails">
+				<table id="tblStudentendetails">
 					<tr>
 						<td>Vorname:</td>
-						<td id="lblKndDetailVorname"></td>
+						<td id="lblStudDetailVorname"></td>
 					</tr>
 					<tr>
 						<td>Nachname:</td>
-						<td id="lblKndDetailNachname"></td>
+						<td id="lblStudDetailNachname"></td>
 					</tr>
 					<tr>
 					<td>Matrikel-Nr:</td>
-					<td id="lblKndDetailId"></td>
+					<td id="lblStudDetailMatrikelnr"></td>
 					</tr>
 					<tr>
 						<td>Studienrichtung:</td>
-						<td id="lblKndDetailStudienrichtung"></td>
+						<td id="lblStudDetailStudienrichtung"></td>
 					</tr>
 					<tr>
 						<td>E-Mail:</td>
-						<td id="lblKndDetailEmail"></td>
+						<td id="lblStudDetailEmail"></td>
 					</tr>
 				</table>
 			</td>

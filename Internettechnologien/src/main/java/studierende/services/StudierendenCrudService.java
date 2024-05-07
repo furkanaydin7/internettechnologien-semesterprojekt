@@ -24,12 +24,12 @@ public class StudierendenCrudService {
 	
 	@GetMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public Student getStudent(@PathVariable int matrikelnr) {
-		return studierendenRepository.getOne(matrikelnr);
+		return studierendenRepository.findById(matrikelnr).get();
 	}
 	
 	@DeleteMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean deleteStudent(@PathVariable int matrikelnr) {
-		Student s = studierendenRepository.getOne(matrikelnr);
+		Student s = studierendenRepository.findById(matrikelnr).get();
 		if (s == null) {
 			return false;
 		}
@@ -40,7 +40,7 @@ public class StudierendenCrudService {
 	
 	@PutMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean updateStudent(@PathVariable int matrikelnr, @RequestBody Student student) {
-		Student s = studierendenRepository.getOne(matrikelnr);
+		Student s = studierendenRepository.findById(matrikelnr).get();
 		if (s == null) {
 			return false;
 		}
