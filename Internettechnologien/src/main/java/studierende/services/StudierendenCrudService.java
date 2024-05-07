@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import studierende.business.StudentVerification;
 import studierende.persistence.Student;
 import studierende.persistence.StudierendenRepository;
 
@@ -17,6 +18,9 @@ public class StudierendenCrudService {
 	
 	@Autowired
 	private StudierendenRepository studierendenRepository;
+	
+	@Autowired
+	private StudentVerification studentVerification;
 	
 	@GetMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public Student getStudent(@PathVariable int matrikelnr) {
@@ -45,8 +49,13 @@ public class StudierendenCrudService {
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		
-		studierendenRepository.save(s);
-		return true;
+		if (studentVerification.validateStudent(s)) {
+			studierendenRepository.save(s);
+			return true;
+		}
+		else {
+			return false;
+		}
 	}
 	
 	@PostMapping(path = "/api/student/", produces = "application/json")
@@ -59,8 +68,13 @@ public class StudierendenCrudService {
 		s.setStandort(student.getStandort());
 		s.setDeleted(false);
 		
-		studierendenRepository.save(s);
-		return s;
+		if (studentVerification.validateStudent(s)) {
+			studierendenRepository.save(s);
+			return s;
+		}
+		else {
+			return null;
+		}
 	}
 
 }
