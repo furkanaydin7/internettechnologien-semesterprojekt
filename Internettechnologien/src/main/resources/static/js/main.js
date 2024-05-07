@@ -1,5 +1,5 @@
 $( document ).ready(function() {
-	$.getJSON("http://fhnw.i.schaaf.es:40080/api/customers").done(handleCustomerlistReply);
+	$.getJSON("/api/students").done(handleStudentlistReply);
 	
 	$("#filterButton").click(function() {
         applyFilter();
@@ -19,41 +19,36 @@ $( document ).ready(function() {
     
 });
 
-function handleCustomerlistReply(kunden) {
+function handleStudentlistReply(students) {
 	$("#tblKundenliste tbody").empty();
 	
-	for (let kunde of kunden) {
-		addCustomerToList(kunde);
+	for (let student of students) {
+		addStudentToList(student);
 	}
 }
 
-/*function addCustomerToList(kunde) {
-	$("#tblKundenliste tbody").append("<tr><td>" + kunde['firstname'] + " " + kunde['lastname'] + "</td>"
-	+ "<td>" + kunde['email'] + "</td></tr>" + "<br>");
-}*/
-
-function addCustomerToList(customer) {
-	var link = "javascript:showCustomerDetails("+customer["id"]+")";
+function addStudentToList(student) {
+	var link = "javascript:showStudentDetails("+student["matrikelnr"]+")";
 	
-	$("#tblKundenliste tbody").append("<tr><td><a href='" + link + "'>" + customer['firstname'] + " " + customer['lastname'] + "</a></td>"
-	 +"<td>" + customer['email'] + "<td>" + customer['studiengang'] + "</td>" + "</td></tr>" + "<br>");
+	$("#tblKundenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
+	 +"<td>" + student['matrikelnr'] +"<td>" + student['email'] + "<td>" + student['studienrichtung'] + "</td>" + "</td></tr>" + "<br>");
 
   // Leere die Zellen in "Studierenden Informationen"
     $("#lblKndDetailVorname").text("");
     $("#lblKndDetailNachname").text("");
-    $("#lblKndDetailStudiengang").text("");
+    $("#lblKndDetailStudienrichtung").text("");
     $("#lblKndDetailEmail").text("");
     $("#lblKndDetailId").text("");
 
 }
 
-function handleCustomerDetailReply(customer) {
-    if (customer) {
-        $("#lblKndDetailVorname").text(customer['firstname']);
-        $("#lblKndDetailNachname").text(customer['lastname']);
-        $("#lblKndDetailStudiengang").text(customer['studiengang']);
-        $("#lblKndDetailEmail").text(customer['email']);
-        $("#lblKndDetailId").text(customer['id']);
+function handleStudentDetailReply(student) {
+    if (student) {
+        $("#lblKndDetailVorname").text(student['firstname']);
+        $("#lblKndDetailNachname").text(student['lastname']);
+        $("#lblKndDetailStudiengang").text(student['studiengang']);
+        $("#lblKndDetailEmail").text(student['email']);
+        $("#lblKndDetailId").text(student['id']);
     } else {
         // Leere die Zellen in "Studierenden Informationen", wenn keine Informationen vorliegen
         $("#lblKndDetailVorname").text("");
@@ -64,17 +59,17 @@ function handleCustomerDetailReply(customer) {
     }
 }
 
-function showCustomerDetails(id) {
-	$.getJSON("http://fhnw.i.schaaf.es:40080/api/customer/"+id).done(handleCustomerDetailReply);
+function showStudentDetails(id) {
+	$.getJSON("/api/students"+id).done(handleStudentDetailReply);
 }
 
 $("#refreshButton").click(function() { 
-	$.getJSON("http://fhnw.i.schaaf.es:40080/api/customers").done(handleCustomerlistReply);
+	$.getJSON("http://fhnw.i.schaaf.es:40080/api/students").done(handleStudentlistReply);
 })
 
 function applyFilter() {
     let filter = $('#KundenSuche').val();
-    $.getJSON("http://fhnw.i.schaaf.es:40080/api/customers", {"filter": filter}).done(handleCustomerlistReply);
+    $.getJSON("http://fhnw.i.schaaf.es:40080/api/students", {"filter": filter}).done(handleStudentlistReply);
 }
 
 
