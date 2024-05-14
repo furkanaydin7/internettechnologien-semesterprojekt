@@ -23,7 +23,7 @@ public class InternettechnologienApplication {
 	public void createTestData() {
 		
 		Student s = new Student();
-		s.setName("Furkan Aydin");
+		s.setName("Dominic Däster");
 		s.setEmail("furkan.aydin@students.fhnw.ch");
 		s.setStudienrichtung("Wirtschaftsinformatik");
 		s.setStandort("Olten");

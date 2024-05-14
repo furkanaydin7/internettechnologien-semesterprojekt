@@ -13,6 +13,7 @@ public class StudentVerification {
 				|| s.getStandort() == null) {
 			return false;
 		}
+				
 		return true;
 	}
 
