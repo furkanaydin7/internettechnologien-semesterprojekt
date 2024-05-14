@@ -7,8 +7,8 @@ import jakarta.persistence.Id;
 @Entity
 public class Student {
 	
-	@Id
-	@GeneratedValue
+	@Id // Definiert die Matrikelnummer als ID
+	@GeneratedValue // Generiert die Matrikelnummer bei jedem Aufruf automatisch
 	public Integer matrikelnr;
 	public String name;
 	public String email;

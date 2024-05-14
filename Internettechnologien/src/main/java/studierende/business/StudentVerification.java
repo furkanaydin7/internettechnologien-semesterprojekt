@@ -13,7 +13,11 @@ public class StudentVerification {
 				|| s.getStandort() == null) {
 			return false;
 		}
-				
+		return true;
+	}
+	
+	// Überprüft, ob die Studenten-Email-Adresse den Anforderungen passt
+	public boolean validateEmail(Student s) {
 		return true;
 	}
 
