@@ -57,6 +57,12 @@ public class Student {
 	public void setDeleted(boolean deleted) {
 		this.deleted = deleted;
 	}
+	public Professor getProf() {
+		return prof;
+	}
+	public void setProf(Professor prof) {
+		this.prof = prof;
+	}
 	
 	
 

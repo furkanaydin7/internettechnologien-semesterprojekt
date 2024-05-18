@@ -1,5 +1,8 @@
 package studierende.services;
 
+import java.util.List;
+import java.util.Random;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import studierende.business.StudentVerification;
+import studierende.persistence.Professor;
+import studierende.persistence.ProfessorRepository;
 import studierende.persistence.Student;
 import studierende.persistence.StudierendenRepository;
 
@@ -18,6 +23,9 @@ public class StudierendenCrudService {
 	
 	@Autowired
 	private StudierendenRepository studierendenRepository;
+	
+	@Autowired
+	private ProfessorRepository professorRepository;
 	
 	@Autowired
 	private StudentVerification studentVerification;
@@ -45,14 +53,26 @@ public class StudierendenCrudService {
 	@PutMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean updateStudent(@PathVariable int matrikelnr, @RequestBody Student student) {
 		Student s = studierendenRepository.findById(matrikelnr).get();
+		List<Professor> professors = professorRepository.findAll();
+		
 		if (s == null) {
 			return false;
 		}
 		s.setName(student.getName());
-		s.setEmail(student.getEmail());
+		// Überprüft, ob die Email-Adresse die Anforderungen erfüllt
+		if (studentVerification.validateEmail(student.getEmail())) {
+			s.setEmail(student.getEmail());
+		}
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		s.setDeleted(student.isDeleted());
+		
+		// Ein Professor wird zufällig einem Studenten zugewiesen
+		if (!professors.isEmpty()) {
+			Random random = new Random();
+			Professor randomProf = professors.get(random.nextInt(professors.size()));
+			s.setProf(randomProf);
+		}
 		
 		// Verifiziert, ob die neuen Daten den Anforderungen passen
 		if (studentVerification.validateStudent(s)) {
@@ -68,12 +88,22 @@ public class StudierendenCrudService {
 	@PostMapping(path = "/api/student/", produces = "application/json")
 	public Student createStudent(@RequestBody Student student) {
 		Student s = new Student();
+		List<Professor> professors = professorRepository.findAll();
 		
 		s.setName(student.getName());
-		s.setEmail(student.getEmail());
+		if (studentVerification.validateEmail(student.getEmail())) {
+			s.setEmail(student.getEmail());
+		}
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		s.setDeleted(false);
+		
+		// Ein Professor wird zufällig einem Studenten zugewiesen
+		if (!professors.isEmpty()) {
+			Random random = new Random();
+			Professor randomProf = professors.get(random.nextInt(professors.size()));
+			s.setProf(randomProf);
+		}
 		
 		if (studentVerification.validateStudent(s)) {
 			studierendenRepository.save(s);
