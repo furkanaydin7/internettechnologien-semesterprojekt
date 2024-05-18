@@ -1,31 +1,64 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
 }
 
 h1 {
-    font-weight: bold;
     font-size: 3em;
+    font-weight: bold;
     text-align: left;
+    color: #333;
+    margin-bottom: 20px;
 }
 
 #name, #matrikelnr, #email, #studienbez, #standort {
-    color: #000;
+    color: #333;
     text-align: left;
     background-color: #fff;
-    border: 3px solid #fff;
-    border-bottom-color: #000;
+    border: 2px solid #ddd;
+    border-bottom-color: #333;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
 }
 
-table, td {
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+td {
+    padding: 10px;
     border: 2px solid #fff;
     border-top-color: #fff;
-    border-spacing: 0;
 }
 
 tr:nth-child(even) {
-    background-color: #cacaca;
+    background-color: #ececec;
 }
 
 tr:nth-child(odd) {
     background-color: #fff;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+table, td {
+    border-spacing: 0;
+}
+
+a {
+    color: #007BFF;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
 }
