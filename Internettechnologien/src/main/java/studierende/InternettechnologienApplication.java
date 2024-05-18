@@ -23,14 +23,15 @@ public class InternettechnologienApplication {
 	@PostConstruct
 	public void createTestData() {
 		
-		Student s = new Student();
+		/*Student s = new Student();
 		s.setName("Tim Barnert");
 		s.setEmail("tim.barnert@students.fhnw.ch");
 		s.setStudienrichtung("Betriebsökonomie");
 		s.setStandort("Olten");
 		s.setDeleted(false);
+		s.setProf(null);
 		
-		studierendenRepository.save(s);
+		studierendenRepository.save(s);*/
 	}
 
 }
