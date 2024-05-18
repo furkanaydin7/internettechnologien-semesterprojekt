@@ -1,20 +1,25 @@
 package studierende.persistence;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Student {
 	
 	@Id // Definiert die Matrikelnummer als ID
 	@GeneratedValue // Generiert die Matrikelnummer bei jedem Aufruf automatisch
-	public Integer matrikelnr;
-	public String name;
-	public String email;
-	public String studienrichtung;
-	public String standort;
-	public boolean deleted;
+	private Integer matrikelnr;
+	private String name;
+	private String email;
+	private String studienrichtung;
+	private String standort;
+	private boolean deleted;
+	
+	@ManyToOne 
+	public Professor prof;
 	
 	public Integer getMatrikelnr() {
 		return matrikelnr;
