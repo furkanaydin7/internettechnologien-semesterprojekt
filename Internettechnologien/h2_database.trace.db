@@ -46,3 +46,7 @@ The connection was not closed by the application and is garbage collected [90018
 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:690)
 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
 	... 16 more
+2024-05-18 21:50:28.527989+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax Fehler in SQL Befehl "[*]PROFESSOR"; erwartet "PREPARE"
+Syntax error in SQL statement "[*]PROFESSOR"; expected "PREPARE"; SQL statement:
+PROFESSOR [42001-224]
