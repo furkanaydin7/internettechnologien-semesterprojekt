@@ -1,5 +1,8 @@
 package studierende.business;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import org.springframework.stereotype.Service;
 
 import studierende.persistence.Student;
@@ -17,8 +20,11 @@ public class StudentVerification {
 	}
 	
 	// Überprüft, ob die Studenten-Email-Adresse den Anforderungen passt
-	public boolean validateEmail(Student s) {
-		return true;
+	public boolean validateEmail(String email) {
+		final String EMAIL_PATTERN = "^[a-zA-Z]+\\.[a-zA-Z]+@students\\.fhnw\\.ch$";
+		Pattern pattern = Pattern.compile(EMAIL_PATTERN);
+		Matcher matcher = pattern.matcher(email);
+		return matcher.matches();
 	}
 
 }

@@ -49,7 +49,10 @@ public class StudierendenCrudService {
 			return false;
 		}
 		s.setName(student.getName());
-		s.setEmail(student.getEmail());
+		// Überprüft, ob die Email-Adresse die Anforderungen erfüllt
+		if (studentVerification.validateEmail(student.getEmail())) {
+			s.setEmail(student.getEmail());
+		}
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		s.setDeleted(student.isDeleted());
@@ -70,7 +73,9 @@ public class StudierendenCrudService {
 		Student s = new Student();
 		
 		s.setName(student.getName());
-		s.setEmail(student.getEmail());
+		if (studentVerification.validateEmail(student.getEmail())) {
+			s.setEmail(student.getEmail());
+		}
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		s.setDeleted(false);
