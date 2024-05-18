@@ -24,6 +24,9 @@ public class StudentVerification {
 		final String EMAIL_PATTERN = "^[a-zA-Z]+\\.[a-zA-Z]+@students\\.fhnw\\.ch$";
 		Pattern pattern = Pattern.compile(EMAIL_PATTERN);
 		Matcher matcher = pattern.matcher(email);
+		if (!matcher.matches()) {
+			return false;
+		}
 		return matcher.matches();
 	}
 
