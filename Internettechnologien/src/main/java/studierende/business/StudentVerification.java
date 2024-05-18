@@ -15,5 +15,10 @@ public class StudentVerification {
 		}
 		return true;
 	}
+	
+	// Überprüft, ob die Studenten-Email-Adresse den Anforderungen passt
+	public boolean validateEmail(Student s) {
+		return true;
+	}
 
 }

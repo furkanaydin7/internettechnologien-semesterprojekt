@@ -6,7 +6,7 @@ h1 {
 	font-size: 3em;
 	text-align: left;
 }
-#name, #matrikelnr, #email, #studienbez {color:rgb(0, 0, 0);
+#name, #matrikelnr, #email, #studienbez, #standort {color:rgb(0, 0, 0);
 	text-align:left;
 	background-color:white;
 	border:3px solid;

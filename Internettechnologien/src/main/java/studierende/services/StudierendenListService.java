@@ -10,12 +10,14 @@ import org.springframework.web.bind.annotation.RestController;
 import studierende.persistence.Student;
 import studierende.persistence.StudierendenRepository;
 
+// RestController stellt die Klasse als Rest Service bereit
 @RestController
 public class StudierendenListService {
 	
 	@Autowired
 	private StudierendenRepository studierendenRepository;
 	
+	// Ruft alle Studenten ab
 	@GetMapping(path = "/api/students", produces = "application/json")
 	public List<Student> getStudierende(
 			// Student kann nach dem Namen und der Studienrichtung gefiltert werden (optional).

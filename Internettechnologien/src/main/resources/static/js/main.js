@@ -1,4 +1,6 @@
+// Aufruf der Funktion bei jedem Laden
 $( document ).ready(function() {
+	// Liste der Studenten anfragen
 	$.getJSON("/api/students").done(handleStudentlistReply);
 	
 	$("#filterButton").click(function() {
@@ -19,6 +21,7 @@ $( document ).ready(function() {
     
 });
 
+// Leert die Tabelle und fügt Studenten hinzu
 function handleStudentlistReply(students) {
 	$("#tblStudentenliste tbody").empty();
 	
@@ -27,21 +30,24 @@ function handleStudentlistReply(students) {
 	}
 }
 
+// Hinzufügen der einzelnen Studenten auf neue Zeilen der Tabelle
 function addStudentToList(student) {
 	var link = "javascript:showStudentDetails("+student["matrikelnr"]+")";
 	
 	$("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
-	 +"<td>" + student['matrikelnr'] +"<td>" + student['email'] + "<td>" + student['studienrichtung'] + "</td>" + "</td></tr>" + "<br>");
+	 +"<td>" + student['matrikelnr'] +"<td>" + student['email'] + "<td>" + student['studienrichtung'] + "</td>" 
+	 + "<td>" + student['standort'] + "</td>"+ "</td></tr>" + "<br>");
 
   // Leere die Zellen in "Studierenden Informationen"
     $("#lblStudDetailVorname").text("");
-    //$("#lblStudDetailNachname").text("");
+    $("#lblStudDetailNachname").text("");
     $("#lblStudDetailMatrikelnr").text("");
     $("#lblStudDetailStudienrichtung").text("");
     $("#lblStudDetailEmail").text("");
 
 }
 
+// Fügt einzelne Eigenschaften in die Zeilen "Studierenden Informationen" hinzu
 function handleStudentDetailReply(student) {
     if (student) {
 		let name = (student['name']).split(" ")
@@ -60,20 +66,24 @@ function handleStudentDetailReply(student) {
     }
 }
 
+// Holt Studenten anhand der Matrikelnummer aus der API
 function showStudentDetails(matrikelnr) {
 	$.getJSON("/api/student/"+matrikelnr).done(handleStudentDetailReply);
 }
 
+// Aktualisiert die Liste mit einem Button
 $("#refreshButton").click(function() { 
 	$.getJSON("/api/students").done(handleStudentlistReply);
 })
 
+// Filtert 
 function applyFilter() {
     let filter = $('#StudentenSuche').val();
     $.getJSON("/api/students", {"name": filter}).done(handleStudentlistReply);
+    $.getJSON("/api/students", {"studienrichtung": filter}).done(handleStudentlistReply);
 }
 
-
+// Löscht die Eingabe im Textfeld
 function removeFilter() {
     $('#StudentenSuche').val(''); // Leere das Filterfeld
     applyFilter(); // Rufe die Funktion applyFilter() auf, um die Liste ohne Filter zu aktualisieren

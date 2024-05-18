@@ -19,13 +19,14 @@ public class InternettechnologienApplication {
 		SpringApplication.run(InternettechnologienApplication.class, args);
 	}
 	
+	// Beispieldaten für die Applikation, werden bei jedem Ausführen hinzugefügt
 	@PostConstruct
 	public void createTestData() {
 		
 		Student s = new Student();
-		s.setName("Furkan Aydin");
-		s.setEmail("furkan.aydin@students.fhnw.ch");
-		s.setStudienrichtung("Wirtschaftsinformatik");
+		s.setName("Tim Barnert");
+		s.setEmail("tim.barnert@students.fhnw.ch");
+		s.setStudienrichtung("Betriebsökonomie");
 		s.setStandort("Olten");
 		s.setDeleted(false);
 		

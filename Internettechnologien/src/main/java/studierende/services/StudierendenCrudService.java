@@ -22,11 +22,13 @@ public class StudierendenCrudService {
 	@Autowired
 	private StudentVerification studentVerification;
 	
+	// Holt einen einzelnen Studenten mit der Matrikelnummer
 	@GetMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public Student getStudent(@PathVariable int matrikelnr) {
 		return studierendenRepository.findById(matrikelnr).get();
 	}
 	
+	// Erlaubt, einen Studenteneintrag zu löschen mit DELETE
 	@DeleteMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean deleteStudent(@PathVariable int matrikelnr) {
 		Student s = studierendenRepository.findById(matrikelnr).get();
@@ -34,10 +36,12 @@ public class StudierendenCrudService {
 			return false;
 		}
 		s.setDeleted(true);
-		studierendenRepository.save(s);
+		// Löscht Eintrag aus der Datenbank
+		studierendenRepository.deleteById(s.getMatrikelnr());
 		return true;
 	}
 	
+	// Erlaubt, einen Studenten abzuändern mit PUT
 	@PutMapping(path = "/api/student/{matrikelnr}", produces = "application/json")
 	public boolean updateStudent(@PathVariable int matrikelnr, @RequestBody Student student) {
 		Student s = studierendenRepository.findById(matrikelnr).get();
@@ -48,7 +52,9 @@ public class StudierendenCrudService {
 		s.setEmail(student.getEmail());
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
+		s.setDeleted(student.isDeleted());
 		
+		// Verifiziert, ob die neuen Daten den Anforderungen passen
 		if (studentVerification.validateStudent(s)) {
 			studierendenRepository.save(s);
 			return true;
@@ -58,6 +64,7 @@ public class StudierendenCrudService {
 		}
 	}
 	
+	// Erlaubt, einen neuen Studenten hinzuzufügen mit POST
 	@PostMapping(path = "/api/student/", produces = "application/json")
 	public Student createStudent(@RequestBody Student student) {
 		Student s = new Student();
