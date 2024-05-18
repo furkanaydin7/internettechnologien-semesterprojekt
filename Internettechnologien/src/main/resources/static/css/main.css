@@ -1,29 +1,31 @@
-BODY{
-	font-family: Arial;
+body {
+    font-family: Arial, sans-serif;
 }
+
 h1 {
-	font-weight: bold;
-	font-size: 3em;
-	text-align: left;
+    font-weight: bold;
+    font-size: 3em;
+    text-align: left;
 }
-#name, #matrikelnr, #email, #studienbez, #standort {color:rgb(0, 0, 0);
-	text-align:left;
-	background-color:white;
-	border:3px solid;
-	border-color:white;
-	border-bottom-color:black;
+
+#name, #matrikelnr, #email, #studienbez, #standort {
+    color: #000;
+    text-align: left;
+    background-color: #fff;
+    border: 3px solid #fff;
+    border-bottom-color: #000;
 }
+
 table, td {
-	border: 2px solid;
-	border-color: white;
-	border-top-color: white;
+    border: 2px solid #fff;
+    border-top-color: #fff;
+    border-spacing: 0;
 }
+
 tr:nth-child(even) {
-	background-color: rgb(202, 202, 202);
+    background-color: #cacaca;
 }
+
 tr:nth-child(odd) {
-	background-color: rgb(255, 255, 255);
-}
-table {
-	border-spacing: 0px;
+    background-color: #fff;
 }
