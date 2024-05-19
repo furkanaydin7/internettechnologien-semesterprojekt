@@ -19,13 +19,13 @@ public class ProfessorCrudService {
 	private ProfessorRepository professorRepository;
 	
 	// Holt einen einzelnen Professor mit der Personalnummer
-	@GetMapping(path = "/api/professor/{persnr}", produces = "application/json")
+	@GetMapping(path = "/api/professor/{persNr}", produces = "application/json")
 	public Professor getProfessor(@PathVariable int persnr) {
 		return professorRepository.findById(persnr).get();
 	}
 	
 	// Erlaubt, einen Professoreintrag zu löschen mit DELETE
-	@DeleteMapping(path = "/api/professor/{persnr}", produces = "application/json")
+	@DeleteMapping(path = "/api/professor/{persNr}", produces = "application/json")
 	public boolean deleteProfessor(@PathVariable int persnr) {
 		Professor p = professorRepository.findById(persnr).get();
 		if (p == null) {
@@ -37,7 +37,7 @@ public class ProfessorCrudService {
 	}
 	
 	// Erlaubt, einen Professor abzuändern mit PUT
-	@PutMapping(path = "/api/professor/{persnr}", produces = "application/json")
+	@PutMapping(path = "/api/professor/{persNr}", produces = "application/json")
 	public boolean updateProfessor(@PathVariable int persnr, @RequestBody Professor professor) {
 		Professor p = professorRepository.findById(persnr).get();
 		if (p == null) {
