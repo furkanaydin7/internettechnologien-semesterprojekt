@@ -33,17 +33,20 @@ function handleStudentlistReply(students) {
 // Hinzufügen der einzelnen Studenten auf neue Zeilen der Tabelle
 function addStudentToList(student) {
 	var link = "javascript:showStudentDetails("+student["matrikelnr"]+")";
+	var link_prof = "javascript:showProfDetails("+student["prof"].persNr+")";
 	
 	$("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
-	 +"<td>" + student['matrikelnr'] +"<td>" + student['email'] + "<td>" + student['studienrichtung'] + "</td>" 
-	 + "<td>" + student['standort'] + "</td>"+ "</td></tr>" + "<br>");
+	 + "<td><a href='" + link_prof + "'>" + student['matrikelnr'] + "</a></td>" 
+	 + "</td></tr>" + "<br>");
 
   // Leere die Zellen in "Studierenden Informationen"
     $("#lblStudDetailVorname").text("");
     $("#lblStudDetailNachname").text("");
     $("#lblStudDetailMatrikelnr").text("");
     $("#lblStudDetailStudienrichtung").text("");
+    $("#lblStudDetailStandort").text("");
     $("#lblStudDetailEmail").text("");
+    $("#lblBetreuer").text("");
 
 }
 
@@ -55,20 +58,81 @@ function handleStudentDetailReply(student) {
         $("#lblStudDetailNachname").text(name[1]);
         $("#lblStudDetailMatrikelnr").text(student['matrikelnr']);
         $("#lblStudDetailStudienrichtung").text(student['studienrichtung']);
+        $("#lblStudDetailStandort").text(student['standort']);
         $("#lblStudDetailEmail").text(student['email']);
+        $("#lblBetreuer").text(student['prof'].name);
     } else {
         // Leere die Zellen in "Studierenden Informationen", wenn keine Informationen vorliegen
         $("#lblStudDetailVorname").text("");
-        //$("#lblStudDetailNachname").text("");
+        $("#lblStudDetailNachname").text("");
         $("#lblStudDetailMatrikelnr").text("");
         $("#lblStudDetailStudienrichtung").text("");
+        $("#lblStudDetailStandort").text("");
         $("#lblStudDetailEmail").text("");
+        $("#lblBetreuer").text("");
     }
+}
+
+/*function handleProfDetailReply(prof) {
+	
+	let name = (prof['name']).split(" ")
+    $("#lblProfDetailVorname").text(name[0]);
+    $("#lblProfDetailNachname").text(name[1]);
+    $("#lblProfDetailPersNr").text(prof['persNr']);
+    $("#lblProfDetailModul").text(prof['modul']);
+    $("#lblProfDetailEmail").text(prof['email']);
+}*/
+
+// Holt Professoreninformationen und öffnet ein neues Fenster
+function handleProfDetailReply(prof) {
+    let name = (prof['name']).split(" ");
+    let content = `
+        <html>
+        <head>
+            <title>Betreuer Details</title>
+            <link rel="stylesheet" type="text/css" href="css/main.css">
+        </head>
+        <body class="popup-container">
+            <div class="popup-content">
+                <h2 class="popup-header">Betreuer Details</h2>
+                <table class="popup-table">
+                    <tr>
+                        <td class="popup-label">Vorname:</td>
+                        <td class="popup-value">${name[0]}</td>
+                    </tr>
+                    <tr>
+                        <td class="popup-label">Nachname:</td>
+                        <td class="popup-value">${name[1]}</td>
+                    </tr>
+                    <tr>
+                        <td class="popup-label">Pers-Nr:</td>
+                        <td class="popup-value">${prof['persNr']}</td>
+                    </tr>
+                    <tr>
+                        <td class="popup-label">Modul:</td>
+                        <td class="popup-value">${prof['modul']}</td>
+                    </tr>
+                    <tr>
+                        <td class="popup-label">E-Mail:</td>
+                        <td class="popup-value">${prof['email']}</td>
+                    </tr>
+                </table>
+            </div>
+        </body>
+        </html>`;
+    var newWindow = window.open("", "_blank", "width=600,height=400");
+    newWindow.document.write(content);
+    newWindow.document.title = "Betreuer Details";
 }
 
 // Holt Studenten anhand der Matrikelnummer aus der API
 function showStudentDetails(matrikelnr) {
 	$.getJSON("/api/student/"+matrikelnr).done(handleStudentDetailReply);
+}
+
+// Holt Professoren anhand der Personalnummer aus der API
+function showProfDetails(persNr) {
+	$.getJSON("/api/professor/"+persNr).done(handleProfDetailReply);
 }
 
 // Aktualisiert die Liste mit einem Button
