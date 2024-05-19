@@ -35,9 +35,13 @@ function addStudentToList(student) {
 	var link = "javascript:showStudentDetails("+student["matrikelnr"]+")";
 	var link_prof = "javascript:showProfDetails("+student["prof"].persNr+")";
 	
-	$("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
+	/*$("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
 	 + "<td><a href='" + link_prof + "'>" + student['matrikelnr'] + "</a></td>" 
-	 + "</td></tr>" + "<br>");
+	 + "</td></tr>" + "<br>");*/
+	 
+	 $("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
+     + "<td><a class='tooltip' href='" + link_prof + "'>" + student['matrikelnr'] + "<span class='tooltiptext'>Für Betreuer Infos klicken</span></a></td>" 
+     + "</td></tr>" + "<br>");
 
   // Leere die Zellen in "Studierenden Informationen"
     $("#lblStudDetailVorname").text("");
