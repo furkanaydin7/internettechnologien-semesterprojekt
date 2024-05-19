@@ -77,16 +77,6 @@ function handleStudentDetailReply(student) {
     }
 }
 
-/*function handleProfDetailReply(prof) {
-	
-	let name = (prof['name']).split(" ")
-    $("#lblProfDetailVorname").text(name[0]);
-    $("#lblProfDetailNachname").text(name[1]);
-    $("#lblProfDetailPersNr").text(prof['persNr']);
-    $("#lblProfDetailModul").text(prof['modul']);
-    $("#lblProfDetailEmail").text(prof['email']);
-}*/
-
 // Holt Professoreninformationen und öffnet ein neues Fenster
 function handleProfDetailReply(prof) {
     let name = (prof['name']).split(" ");
@@ -144,12 +134,12 @@ $("#refreshButton").click(function() {
 	$.getJSON("/api/students").done(handleStudentlistReply);
 })
 
-// Filtert 
-function applyFilter() {
-    let filter = $('#StudentenSuche').val();
+// Filtert die Liste nach dem Namen des Studenten
+/*function applyFilter() {
+    let filter = $("#StudentenSuche").val();
     $.getJSON("/api/students", {"name": filter}).done(handleStudentlistReply);
-    $.getJSON("/api/students", {"studienrichtung": filter}).done(handleStudentlistReply);
-}
+    //$.getJSON("/api/students", {"studienrichtung": filter}).done(handleStudentlistReply);
+}*/
 
 // Löscht die Eingabe im Textfeld
 function removeFilter() {
