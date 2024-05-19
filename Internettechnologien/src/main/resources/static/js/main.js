@@ -19,7 +19,7 @@ $( document ).ready(function() {
         }
     });
     
-    // Event-Listener für das Hinzufügen eines neuen Studenten
+    // Fügt einen Studenten mit dem Button hinzu
     $("#createStudentButton").click(function() {
         createStudent();
     });
