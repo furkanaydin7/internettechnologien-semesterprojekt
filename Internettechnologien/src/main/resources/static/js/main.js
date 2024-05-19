@@ -19,6 +19,16 @@ $( document ).ready(function() {
         }
     });
     
+    // Event-Listener für das Hinzufügen eines neuen Studenten
+    $("#createStudentButton").click(function() {
+        createStudent();
+    });
+    
+    // Aktualisiert die Liste mit einem Button
+    $("#refreshButton").click(function() { 
+        $.getJSON("/api/students").done(handleStudentlistReply);
+    });
+    
 });
 
 // Leert die Tabelle und fügt Studenten hinzu
@@ -129,11 +139,6 @@ function showProfDetails(persNr) {
 	$.getJSON("/api/professor/"+persNr).done(handleProfDetailReply);
 }
 
-// Aktualisiert die Liste mit einem Button
-$("#refreshButton").click(function() { 
-	$.getJSON("/api/students").done(handleStudentlistReply);
-})
-
 // Filtert die Liste nach dem Namen des Studenten
 /*function applyFilter() {
     let filter = $("#StudentenSuche").val();
@@ -151,5 +156,30 @@ function removeFilter() {
         removeFilter(); // Ändere den Aufruf auf removeFilter(), um den Filter zu löschen
     });
     
-    
+// Funktion zum Erstellen eines neuen Studenten
+function createStudent() {
+    let student = {
+        name: $("#lblVorNachname").val(),
+        studienrichtung: $("#lblStudienrichtung").val(),
+        standort: $("#lblStandort").val(),
+        email: $("#lblEmail").val(),
+    };
+
+    $.ajax({
+        url: "/api/student/",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(student),
+        success: function(response) {
+            alert("Student erfolgreich hinzugefügt!");
+            // Aktualisiere die Liste der Studenten
+            $.getJSON("/api/students").done(handleStudentlistReply);
+            // Leere das Formular
+            $("#newStudentForm")[0].reset();
+        },
+        error: function(xhr, status, error) {
+            alert("Fehler beim Hinzufügen des Studenten: " + error);
+        }
+    });
+}
 
