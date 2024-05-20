@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface StudierendenRepository extends JpaRepository<Student, Integer>{
 
+	// Filter Studenten nach Name oder Studienrichtung
 	List<Student> findByNameContainingAndStudienrichtungContaining(String name, String studienrichtung);
 	
 }
