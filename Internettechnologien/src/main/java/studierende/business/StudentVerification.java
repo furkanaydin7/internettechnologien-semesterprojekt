@@ -12,7 +12,7 @@ public class StudentVerification {
 	
 	public boolean validateStudent(Student s) {
 		// Überprüft, dass die entsprechenden Attribute des Studenten nicht leer sind
-		if (s.getName() == null || s.getEmail() == null || s.getStudienrichtung() == null
+		if (s.getName() == null || !(validateEmail(s.getEmail())) || s.getStudienrichtung() == null
 				|| s.getStandort() == null) {
 			return false;
 		}
