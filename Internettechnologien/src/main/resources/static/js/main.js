@@ -140,11 +140,11 @@ function showProfDetails(persNr) {
 }
 
 // Filtert die Liste nach dem Namen des Studenten
-/*function applyFilter() {
+function applyFilter() {
     let filter = $("#StudentenSuche").val();
     $.getJSON("/api/students", {"name": filter}).done(handleStudentlistReply);
-    //$.getJSON("/api/students", {"studienrichtung": filter}).done(handleStudentlistReply);
-}*/
+    $.getJSON("/api/students", {"studienrichtung": filter}).done(handleStudentlistReply);
+}
 
 // Löscht die Eingabe im Textfeld
 function removeFilter() {

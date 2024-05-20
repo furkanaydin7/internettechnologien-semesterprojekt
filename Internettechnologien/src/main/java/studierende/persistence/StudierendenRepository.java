@@ -10,5 +10,7 @@ import org.springframework.stereotype.Repository;
 // Implementiert Funktionen von JPA
 @Repository
 public interface StudierendenRepository extends JpaRepository<Student, Integer>{
+
+	List<Student> findByNameContainingAndStudienrichtungContaining(String name, String studienrichtung);
 	
 }

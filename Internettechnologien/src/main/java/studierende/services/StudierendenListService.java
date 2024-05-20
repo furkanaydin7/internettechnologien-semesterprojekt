@@ -24,7 +24,9 @@ public class StudierendenListService {
 			@RequestParam(required = false) String name,
 			@RequestParam(required = false) String studienrichtung
 			) {
-		return studierendenRepository.findAll();
+		if (name == null) name = "";
+        if (studienrichtung == null) studienrichtung = "";
+        return studierendenRepository.findByNameContainingAndStudienrichtungContaining(name, studienrichtung);
 	}
 
 }
