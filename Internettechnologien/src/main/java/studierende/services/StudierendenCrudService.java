@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -91,9 +93,7 @@ public class StudierendenCrudService {
 		List<Professor> professors = professorRepository.findAll();
 		
 		s.setName(student.getName());
-		if (studentVerification.validateEmail(student.getEmail())) {
-			s.setEmail(student.getEmail());
-		}
+		s.setEmail(student.getEmail());
 		s.setStudienrichtung(student.getStudienrichtung());
 		s.setStandort(student.getStandort());
 		s.setDeleted(false);
@@ -105,6 +105,7 @@ public class StudierendenCrudService {
 			s.setProf(randomProf);
 		}
 		
+		// Verifiziert, ob die neuen Daten den Anforderungen passen
 		if (studentVerification.validateStudent(s)) {
 			studierendenRepository.save(s);
 			return s;
