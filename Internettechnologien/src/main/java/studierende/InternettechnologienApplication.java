@@ -12,11 +12,24 @@ import studierende.persistence.StudierendenRepository;
 @SpringBootApplication
 public class InternettechnologienApplication {
 	
-	@Autowired
-	private StudierendenRepository studierendenRepository;
+	//@Autowired
+	//private StudierendenRepository studierendenRepository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(InternettechnologienApplication.class, args);
 	}
+	
+	/*@PostConstruct
+	public void createTestData() {
+		
+		Student s = new Student();
+		s.setName("Dominic Däster");
+		s.setEmail("dominic.daester@students.fhnw.ch");
+		s.setStudienrichtung("Wirtschaftsinformatik");
+		s.setStandort("Olten");
+		s.setDeleted(false);
+		
+		studierendenRepository.save(s);
+	}*/
 
 }
