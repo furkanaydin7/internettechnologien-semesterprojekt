@@ -157,14 +157,16 @@ function removeFilter() {
     });
     
 // Funktion zum Erstellen eines neuen Studenten
-function createStudent() {
+/*function createStudent() {
     let student = {
         name: $("#lblVorNachname").val(),
         studienrichtung: $("#lblStudienrichtung").val(),
         standort: $("#lblStandort").val(),
         email: $("#lblEmail").val(),
     };
-
+    
+    // Erstellt einen neuen Studenten anhand der Daten von "student" mit POST
+    // Zeigt entsprechend eine Meldung falls erfolgreich oder nicht
     $.ajax({
         url: "/api/student/",
         type: "POST",
@@ -181,5 +183,33 @@ function createStudent() {
             alert("Fehler beim Hinzufügen des Studenten: " + error);
         }
     });
-}
+}*/
+function createStudent() {
+    let student = {
+        name: $("#lblVorNachname").val(),
+        studienrichtung: $("#lblStudienrichtung").val(),
+        standort: $("#lblStandort").val(),
+        email: $("#lblEmail").val(),
+    };
 
+    // Erstellt einen neuen Studenten anhand der Daten von "student" mit POST
+    // Zeigt entsprechend eine Meldung falls erfolgreich oder nicht
+    $.ajax({
+        url: "/api/student/",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(student),
+        success: function(response) {
+			// Gibt die Meldung "erfolgreich" nur zurück, wenn der Student in die Datenbank gespeichert wurde
+            if (response) {
+                alert("Student erfolgreich hinzugefügt!");
+                // Aktualisiere die Liste der Studenten
+                $.getJSON("/api/students").done(handleStudentlistReply);
+                // Leere das Formular
+                $("#newStudentForm")[0].reset();
+            } else {
+                alert("Fehler beim Hinzufügen des Studenten: Keine gültige Antwort vom Server");
+            }
+        }
+    });
+}
