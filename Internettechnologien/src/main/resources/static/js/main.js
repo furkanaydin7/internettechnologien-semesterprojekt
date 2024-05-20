@@ -44,10 +44,6 @@ function handleStudentlistReply(students) {
 function addStudentToList(student) {
 	var link = "javascript:showStudentDetails("+student["matrikelnr"]+")";
 	var link_prof = "javascript:showProfDetails("+student["prof"].persNr+")";
-	
-	/*$("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
-	 + "<td><a href='" + link_prof + "'>" + student['matrikelnr'] + "</a></td>" 
-	 + "</td></tr>" + "<br>");*/
 	 
 	 $("#tblStudentenliste tbody").append("<tr><td><a href='" + link + "'>" + student['name'] + " " + "</a></td>"
      + "<td><a class='tooltip' href='" + link_prof + "'>" + student['matrikelnr'] + "<span class='tooltiptext'>Für Betreuer Infos klicken</span></a></td>" 
@@ -157,33 +153,6 @@ function removeFilter() {
     });
     
 // Funktion zum Erstellen eines neuen Studenten
-/*function createStudent() {
-    let student = {
-        name: $("#lblVorNachname").val(),
-        studienrichtung: $("#lblStudienrichtung").val(),
-        standort: $("#lblStandort").val(),
-        email: $("#lblEmail").val(),
-    };
-    
-    // Erstellt einen neuen Studenten anhand der Daten von "student" mit POST
-    // Zeigt entsprechend eine Meldung falls erfolgreich oder nicht
-    $.ajax({
-        url: "/api/student/",
-        type: "POST",
-        contentType: "application/json",
-        data: JSON.stringify(student),
-        success: function(response) {
-            alert("Student erfolgreich hinzugefügt!");
-            // Aktualisiere die Liste der Studenten
-            $.getJSON("/api/students").done(handleStudentlistReply);
-            // Leere das Formular
-            $("#newStudentForm")[0].reset();
-        },
-        error: function(xhr, status, error) {
-            alert("Fehler beim Hinzufügen des Studenten: " + error);
-        }
-    });
-}*/
 function createStudent() {
     let student = {
         name: $("#lblVorNachname").val(),

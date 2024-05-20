@@ -102,7 +102,7 @@ a:hover {
     border-radius: 10px;
 }
 
-/* Tooltip-Style */
+/* Infobox Style */
 .tooltip {
     position: relative;
     display: inline-block;
@@ -118,7 +118,7 @@ a:hover {
     padding: 5px 0;
     position: absolute;
     z-index: 1;
-    bottom: 125%; /* Position above the link */
+    bottom: 125%; /* Position über dem Link */
     left: 50%;
     margin-left: -75px;
     opacity: 0;
